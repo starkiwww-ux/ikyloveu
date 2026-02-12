@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Princess Ikyy ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff2e63, #ffb6c1);
+  font-family: 'Comic Sans MS', cursive;
+  color: white;
+  text-align: center;
+}
+
+/* Bintang */
+.star {
+  position: fixed;
+  width: 2px;
+  height: 2px;
+  background: white;
+  animation: twinkle 2s infinite alternate;
+}
+@keyframes twinkle {
+  from { opacity: 0.2; }
+  to { opacity: 1; }
+}
+
+/* Judul */
+h1 {
+  margin-top: 10px;
+  font-size: 2em;
+  text-shadow: 0 0 20px pink;
+}
+
+/* Box pesan */
+#box {
+  width: 90%;
+  max-width: 600px;
+  background: rgba(0,0,0,0.4);
+  padding: 15px;
+  border-radius: 20px;
+  margin: auto;
+  font-size: 1.05em;
+  text-align: left;
+}
+
+/* Tombol */
+button {
+  margin-top: 10px;
+  padding: 12px 25px;
+  font-size: 18px;
+  background: pink;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 0 0 15px red;
+}
+
+/* Hati naik */
+.heart {
+  position: fixed;
+  bottom: -50px;
+  font-size: 20px;
+  animation: naik 5s linear infinite;
+}
+@keyframes naik {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* Mawar jatuh */
+.rose {
+  position: fixed;
+  top: -50px;
+  font-size: 30px;
+  animation: jatuh 6s linear infinite;
+}
+@keyframes jatuh {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>👸🏻 Princess Ikyy Taniaa Adelia Putri 👸🏻</h1>
+
+<div id="box"></div>
+
+<button onclick="alert('Aku sayang kamu selamanya ❤️')">Klik Aku Sayang 💕</button>
+
+<!-- Lagu Ada Untukmu - Budi Doremi -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/2rF9t2G7vU8?autoplay=1&loop=1&playlist=2rF9t2G7vU8"
+frameborder="0" allow="autoplay"></iframe>
+
+<script>
+// ⭐ Bintang
+for(let i=0;i<120;i++){
+  let s=document.createElement("div");
+  s.className="star";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  s.style.animationDuration=(Math.random()*3+1)+"s";
+  document.body.appendChild(s);
+}
+
+// ❤️ Hati terbang
+function heart(){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(Math.random()*20+15)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+}
+setInterval(heart,250);
+
+// 🌹 Mawar jatuh
+function rose(){
+  let r=document.createElement("div");
+  r.className="rose";
+  r.innerHTML="🌹";
+  r.style.left=Math.random()*100+"vw";
+  document.body.appendChild(r);
+  setTimeout(()=>r.remove(),6000);
+}
+setInterval(rose,400);
+
+// 💌 Typing Valentine Message
+let msg = `Happy Valentine’s Day yaaa 🤍
+
+Akuu cuma mauu bilang makasihh karena kamu masiihh bertahann samaa akuu sampe sekarang.
+I know I’m not perfect, kadangg egoiss, keras kepalaa, dan tanpa sadar bikin kamu capee atauu sakitt.
+For that, akuu bener bener minta maaff yaa sayangg.
+
+Kamuu pentingg bangett di hidup akuu.
+You’re not just my girlfriend, you’re my safe place, my home.
+Kamuu itu tempat akuu pulangg, tempat akuu ngerasaa paling amann.
+
+One thing is real, I love youu so so muchhh.
+Kamuu bagian paling berharga di hidup akuu,
+dan akuu mauu terus belajarr jadi orangg yang lebih baikk buat kamuu.
+
+Please stayy, let me love you better every day yaa sayangg.
+
+Happy Valentine, dede sayanggg 💐
+Akuu sayanggg bangett samaa kamuu ❤️`;
+
+let i=0;
+function typeText(){
+  if(i<msg.length){
+    document.getElementById("box").innerHTML += msg.charAt(i);
+    i++;
+    setTimeout(typeText, 30);
+  }
+}
+typeText();
+
+// 💥 Klik layar = love meledak + tulisan
+document.addEventListener("click", function(e){
+  for(let i=0;i<15;i++){
+    let h=document.createElement("div");
+    h.innerHTML="❤️";
+    h.style.position="fixed";
+    h.style.left=e.clientX+"px";
+    h.style.top=e.clientY+"px";
+    h.style.fontSize=(Math.random()*20+15)+"px";
+    h.style.transition="1s";
+    document.body.appendChild(h);
+
+    let x=(Math.random()*200-100);
+    let y=(Math.random()*200-100);
+
+    setTimeout(()=>{
+      h.style.transform=`translate(${x}px,${y}px)`;
+      h.style.opacity=0;
+    },10);
+
+    setTimeout(()=>h.remove(),1000);
+  }
+
+  let t=document.createElement("div");
+  t.innerHTML="💌 Buat Kamu, Sayang 💌";
+  t.style.position="fixed";
+  t.style.left=(e.clientX-80)+"px";
+  t.style.top=(e.clientY-20)+"px";
+  t.style.color="white";
+  t.style.fontSize="20px";
+  t.style.fontWeight="bold";
+  t.style.textShadow="0 0 10px pink";
+  t.style.transition="1s";
+  document.body.appendChild(t);
+
+  setTimeout(()=>{
+    t.style.top=(e.clientY-100)+"px";
+    t.style.opacity=0;
+  },10);
+
+  setTimeout(()=>t.remove(),1000);
+});
+</script>
+
+</body>
+</html>
